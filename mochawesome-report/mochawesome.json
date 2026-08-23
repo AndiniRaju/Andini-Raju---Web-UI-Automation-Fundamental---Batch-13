@@ -1,0 +1,100 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-08-23T14:28:58.589Z",
+    "end": "2026-08-23T14:29:09.707Z",
+    "duration": 11118,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3defd9d2-ff66-4d67-ab7a-b2f60d6ebd86",
+      "title": "",
+      "fullFile": "D:\\digi_ui_andini raju_batch 13\\test\\google_spec.js",
+      "file": "\\test\\google_spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "71f63b06-370d-4d0f-aa5e-8b3cff8a5c2d",
+          "title": "Automation User Management",
+          "fullFile": "D:\\digi_ui_andini raju_batch 13\\test\\google_spec.js",
+          "file": "\\test\\google_spec.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should login and add user qiano 10",
+              "fullTitle": "Automation User Management Should login and add user qiano 10",
+              "timedOut": false,
+              "duration": 11107,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const driver = await new Builder().forBrowser(\"chrome\").build();\ntry {\n    await driver.get(\"https://belajar-bareng.onrender.com/\");\n    // 1. LOGIN\n    await driver.findElement(By.css('[data-testid=\"username-input\"]')).sendKeys(\"admin\")\n    await driver.findElement(By.css('[data-testid=\"password-input\"]')).sendKeys(\"admin\")\n    await driver.findElement(By.css('[data-testid=\"login-button\"]')).click()\n    await driver.wait(until.titleIs(\"User Management\"), 15000);\n    console.log(\"Login Berhasil\")\n    // 2. KLIK ADD USER - TOMBOL PERTAMA\n    await driver.sleep(2000)\n    let buttons = await driver.findElements(By.css(\"button\"));\n    await buttons[0].click()\n    console.log(\"Klik Add User\")\n    // 3. ISI FORM\n    await driver.wait(until.elementLocated(By.css('input[placeholder=\"Username\"]')), 10000).sendKeys(\"qiano\")\n    await driver.findElement(By.css('input[placeholder=\"Age\"]')).sendKeys(\"10\")\n    console.log(\"Isi Form: qiano, 10\")\n    // 4. KLIK SUBMIT - TOMBOL PERTAMA DI FORM\n    let formButtons = await driver.findElements(By.css(\"form button\"));\n    await formButtons[0].click()\n    console.log(\"Klik Submit\")\n    // 5. KASIH JEDA 3 DETIK TERAKHIR BIAR SELESAI\n    await driver.sleep(3000)\n    console.log(\"✅ Test Selesai: Proses Add User qiano sudah dijalankan\")\n} finally {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "ddc8bc5a-0d31-4130-9ab5-5c2643181472",
+              "parentUUID": "71f63b06-370d-4d0f-aa5e-8b3cff8a5c2d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ddc8bc5a-0d31-4130-9ab5-5c2643181472"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11107,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 30000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
