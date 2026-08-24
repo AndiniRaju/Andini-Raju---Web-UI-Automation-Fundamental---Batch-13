@@ -1,14 +1,14 @@
 {
   "stats": {
     "suites": 1,
-    "tests": 1,
-    "passes": 1,
+    "tests": 2,
+    "passes": 2,
     "pending": 0,
     "failures": 0,
-    "start": "2026-08-23T14:28:58.589Z",
-    "end": "2026-08-23T14:29:09.707Z",
-    "duration": 11118,
-    "testsRegistered": 1,
+    "start": "2026-08-24T17:36:29.627Z",
+    "end": "2026-08-24T17:36:39.979Z",
+    "duration": 10352,
+    "testsRegistered": 2,
     "passPercent": 100,
     "pendingPercent": 0,
     "other": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "3defd9d2-ff66-4d67-ab7a-b2f60d6ebd86",
+      "uuid": "25505d0e-1331-47f9-bcdb-87a0f29ccf2b",
       "title": "",
       "fullFile": "D:\\digi_ui_andini raju_batch 13\\test\\google_spec.js",
       "file": "\\test\\google_spec.js",
@@ -27,40 +27,97 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "71f63b06-370d-4d0f-aa5e-8b3cff8a5c2d",
+          "uuid": "dd041afc-6e2f-47b4-b54f-dc82099134cc",
           "title": "Automation User Management",
           "fullFile": "D:\\digi_ui_andini raju_batch 13\\test\\google_spec.js",
           "file": "\\test\\google_spec.js",
-          "beforeHooks": [],
-          "afterHooks": [],
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Automation User Management\"",
+              "fullTitle": "Automation User Management \"before all\" hook in \"Automation User Management\"",
+              "timedOut": false,
+              "duration": 4431,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\n\n// LOGIN DILAKUIN 1 KALI DI AWAL BUAT EFISIENSI\nawait driver.get(\"https://belajar-bareng.onrender.com/\");\nawait driver.findElement(By.css('[data-testid=\"username-input\"]')).sendKeys(\"admin\");\nawait driver.findElement(By.css('[data-testid=\"password-input\"]')).sendKeys(\"admin\");\nawait driver.findElement(By.css('[data-testid=\"login-button\"]')).click();\nawait driver.wait(until.titleIs(\"User Management\"), 15000);",
+              "err": {},
+              "uuid": "b6376fb6-247a-44ae-8336-2605b9b48857",
+              "parentUUID": "dd041afc-6e2f-47b4-b54f-dc82099134cc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Automation User Management\"",
+              "fullTitle": "Automation User Management \"after all\" hook in \"Automation User Management\"",
+              "timedOut": false,
+              "duration": 348,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "11035f09-7822-4949-bad3-8f0cb28f4f8a",
+              "parentUUID": "dd041afc-6e2f-47b4-b54f-dc82099134cc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
           "tests": [
             {
-              "title": "Should login and add user qiano 10",
-              "fullTitle": "Automation User Management Should login and add user qiano 10",
+              "title": "Should login successfully",
+              "fullTitle": "Automation User Management Should login successfully",
               "timedOut": false,
-              "duration": 11107,
+              "duration": 12,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const title = await driver.getTitle();\nassert.strictEqual(title, \"User Management\");",
+              "err": {},
+              "uuid": "034c9768-db56-475f-b477-b88278e572f2",
+              "parentUUID": "dd041afc-6e2f-47b4-b54f-dc82099134cc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should add user qiano 10",
+              "fullTitle": "Automation User Management Should add user qiano 10",
+              "timedOut": false,
+              "duration": 5541,
               "state": "passed",
               "speed": "slow",
               "pass": true,
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "const driver = await new Builder().forBrowser(\"chrome\").build();\ntry {\n    await driver.get(\"https://belajar-bareng.onrender.com/\");\n    // 1. LOGIN\n    await driver.findElement(By.css('[data-testid=\"username-input\"]')).sendKeys(\"admin\")\n    await driver.findElement(By.css('[data-testid=\"password-input\"]')).sendKeys(\"admin\")\n    await driver.findElement(By.css('[data-testid=\"login-button\"]')).click()\n    await driver.wait(until.titleIs(\"User Management\"), 15000);\n    console.log(\"Login Berhasil\")\n    // 2. KLIK ADD USER - TOMBOL PERTAMA\n    await driver.sleep(2000)\n    let buttons = await driver.findElements(By.css(\"button\"));\n    await buttons[0].click()\n    console.log(\"Klik Add User\")\n    // 3. ISI FORM\n    await driver.wait(until.elementLocated(By.css('input[placeholder=\"Username\"]')), 10000).sendKeys(\"qiano\")\n    await driver.findElement(By.css('input[placeholder=\"Age\"]')).sendKeys(\"10\")\n    console.log(\"Isi Form: qiano, 10\")\n    // 4. KLIK SUBMIT - TOMBOL PERTAMA DI FORM\n    let formButtons = await driver.findElements(By.css(\"form button\"));\n    await formButtons[0].click()\n    console.log(\"Klik Submit\")\n    // 5. KASIH JEDA 3 DETIK TERAKHIR BIAR SELESAI\n    await driver.sleep(3000)\n    console.log(\"✅ Test Selesai: Proses Add User qiano sudah dijalankan\")\n} finally {\n    await driver.quit();\n}",
+              "code": "await driver.wait(until.elementLocated(By.xpath(\"//button[contains(text(),'Add')]\")), 5000);\nawait driver.findElement(By.xpath(\"//button[contains(text(),'Add')]\")).click();\nawait driver.wait(until.elementLocated(By.css('input[placeholder*=\"Username\"]')), 10000);\nawait driver.findElement(By.css('input[placeholder*=\"Username\"]')).clear();\nawait driver.findElement(By.css('input[placeholder*=\"Username\"]')).sendKeys(\"qiano\");\n\nawait driver.findElement(By.css('input[placeholder*=\"Age\"]')).clear();\nawait driver.findElement(By.css('input[placeholder*=\"Age\"]')).sendKeys(\"10\");\nlet submitBtn = await driver.findElement(By.css('form button[type=\"submit\"]'));\nawait submitBtn.click();\nawait driver.sleep(5000);\nlet pageSource = await driver.getPageSource();\nlet isUserExist = pageSource.includes(\"qiano\");\n\nif(!isUserExist){\n    let screenshot = await driver.takeScreenshot();\n    fs.writeFileSync(\"error.png\", screenshot, \"base64\");\n    assert.fail(\"User qiano tidak ditemukan di tabel. Cek error.png\");\n}\nassert.strictEqual(isUserExist, true);",
               "err": {},
-              "uuid": "ddc8bc5a-0d31-4130-9ab5-5c2643181472",
-              "parentUUID": "71f63b06-370d-4d0f-aa5e-8b3cff8a5c2d",
+              "uuid": "2434f223-eef5-418a-a0a7-db0f0ad6d770",
+              "parentUUID": "dd041afc-6e2f-47b4-b54f-dc82099134cc",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "ddc8bc5a-0d31-4130-9ab5-5c2643181472"
+            "034c9768-db56-475f-b477-b88278e572f2",
+            "2434f223-eef5-418a-a0a7-db0f0ad6d770"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 11107,
+          "duration": 5553,
           "root": false,
           "rootEmpty": false,
           "_timeout": 60000
@@ -73,7 +130,7 @@
       "duration": 0,
       "root": true,
       "rootEmpty": true,
-      "_timeout": 30000
+      "_timeout": 2000
     }
   ],
   "meta": {
